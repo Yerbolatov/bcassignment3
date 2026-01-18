@@ -1,0 +1,19 @@
+{
+  "name": "simpletoken-dapp",
+  "version": "1.0.0",
+  "description": "Full DApp for SimpleToken with Hardhat",
+  "scripts": {
+    "node": "hardhat node",
+    "deploy": "hardhat run hardhat-setup.js --network localhost",
+    "deploy:local": "hardhat run hardhat-setup.js --network hardhat",
+    "test": "hardhat test",
+    "clean": "hardhat clean"
+  },
+  "keywords": ["ethereum", "dapp", "token", "hardhat"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0"
+  }
+}

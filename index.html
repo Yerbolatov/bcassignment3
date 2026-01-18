@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimpleToken DApp</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🪙 SimpleToken DApp</h1>
+            <button id="connectWallet" class="btn-primary">Connect Wallet</button>
+        </header>
+
+        <div id="connectionStatus" class="status-card hidden">
+            <div class="status-item">
+                <span class="label">Connected Account:</span>
+                <span id="accountAddress" class="value">Not Connected</span>
+            </div>
+            <div class="status-item">
+                <span class="label">Network:</span>
+                <span id="networkName" class="value">-</span>
+            </div>
+        </div>
+
+        <div id="tokenInfoCard" class="card hidden">
+            <h2>Token Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Name:</span>
+                    <span id="tokenName" class="value">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Symbol:</span>
+                    <span id="tokenSymbol" class="value">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Decimals:</span>
+                    <span id="tokenDecimals" class="value">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Total Supply:</span>
+                    <span id="tokenTotalSupply" class="value">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="balanceCard" class="card hidden">
+            <h2>Your Balance</h2>
+            <div class="balance-display">
+                <span id="userBalance" class="balance-amount">0</span>
+                <span id="balanceSymbol" class="balance-symbol">TOKENS</span>
+            </div>
+            <button id="refreshBalance" class="btn-secondary">🔄 Refresh Balance</button>
+        </div>
+
+        <div id="transferCard" class="card hidden">
+            <h2>Transfer Tokens</h2>
+            <form id="transferForm">
+                <div class="form-group">
+                    <label for="recipientAddress">Recipient Address:</label>
+                    <input 
+                        type="text" 
+                        id="recipientAddress" 
+                        placeholder="0x..." 
+                        required
+                        pattern="^0x[a-fA-F0-9]{40}$"
+                    >
+                    <small>Enter a valid Ethereum address</small>
+                </div>
+                <div class="form-group">
+                    <label for="transferAmount">Amount:</label>
+                    <input 
+                        type="number" 
+                        id="transferAmount" 
+                        placeholder="0.0" 
+                        min="0"
+                        step="any"
+                        required
+                    >
+                    <small>Amount of tokens to transfer</small>
+                </div>
+                <button type="submit" id="transferButton" class="btn-primary full-width">
+                    Send Transfer
+                </button>
+            </form>
+        </div>
+
+        <div id="historyCard" class="card hidden">
+            <h2>Recent Transfers</h2>
+            <div id="transferHistory" class="history-list">
+                <p class="empty-state">No transfers yet. Events will appear here.</p>
+            </div>
+        </div>
+
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p id="loadingText">Processing...</p>
+        </div>
+
+        <div id="notification" class="notification hidden">
+            <span id="notificationMessage"></span>
+            <button id="closeNotification">&times;</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
